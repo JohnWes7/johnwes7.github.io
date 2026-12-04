@@ -13,7 +13,7 @@
   --violet: #a99bff;             /* second collaborator in the co-edit illustration */
 
   --display: "Mona Sans", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", monospace;  /* CJK fallbacks so Chinese in mono text matches the body, not SimSun */
 
   --gutter: clamp(16px, 5vw, 64px);
   --max: 1200px;
@@ -603,7 +603,7 @@ html[lang="zh-CN"] .repo-d, html[lang="zh-CN"] .repo-notes p:not(.stack) { line-
 /* The 100: same type as the WAM figure, plus a note that links to steaL. */
 .units .top td { padding: 16px 4px; color: var(--text); }
 .units .top .mk { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 1.75rem; line-height: 1; letter-spacing: -0.04em; color: var(--amber); }
-.units .unit-name { display: inline-block; vertical-align: top; }  /* keeps the note under the name, not under the code */
+.units .unit-name { display: inline-block; vertical-align: top; max-width: calc(100% - 5rem); }  /* keeps the note under the name, not under the code; the max-width stops a long note pushing it onto its own line */
 .unit-note { display: block; margin-top: 3px; font-size: 0.88rem; color: var(--muted); }
 .unit-note a { color: var(--text); text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .unit-note a:hover { text-decoration-color: var(--amber); }
@@ -674,6 +674,7 @@ html[lang="zh-CN"] .repo-d, html[lang="zh-CN"] .repo-notes p:not(.stack) { line-
   .skills { grid-template-columns: minmax(0, 1fr); }
   .contact-facts { grid-template-columns: minmax(0, 1fr); }
   .units code { display: block; margin: 0 0 2px; }
+  .units .unit-name { max-width: none; }
   .phones { --pw: clamp(150px, 44vw, 200px); }
   /* Repo map: one column, each panel straight under its folder (DOM order). */
   .repo-grid { grid-template-columns: minmax(0, 1fr); }
