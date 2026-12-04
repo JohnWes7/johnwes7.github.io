@@ -314,6 +314,36 @@ html[data-lang="zh"] .lang .opt[data-for="zh"] { background: var(--text); color:
 .phone[data-pos="back"] { --x: 0px; --z: -420px; --ry: 0deg; --s: 0.7; opacity: 0; pointer-events: none; }
 .phone[data-pos="left"]:hover, .phone[data-pos="right"]:hover { filter: brightness(0.7) saturate(0.95); }
 
+/* Android phones are a Pixel 10: as tall as the iPhone (so the stage never resizes), flatter corners, a punch-hole
+   camera and buttons on the right only. The hole's size and position come from the emulator's Pixel 10 skin. */
+.phone[data-plat="android"] {
+  width: calc(var(--pw) * 0.969); aspect-ratio: 100 / 216.2;
+  padding: calc(var(--pw) * 0.032);
+  border-radius: calc(var(--pw) * 0.105);
+}
+.phone[data-plat="android"] .screen { border-radius: calc(var(--pw) * 0.073); }
+.phone[data-plat="android"] .screen::before {
+  content: ""; position: absolute; z-index: 1; left: 50%; top: 0; width: 7.2%; aspect-ratio: 1; margin-top: 4.6%;
+  border-radius: 50%; background: #030405; transform: translateX(-50%);
+}
+.phone[data-plat="android"]::before { display: none; }
+.phone[data-plat="android"]::after { top: 21%; height: 21%; background: linear-gradient(#30373d 0 26%, transparent 26% 40%, #30373d 40%); }
+
+/* iOS / Android switch above the phones */
+.plat {
+  display: flex; gap: 2px; width: fit-content; margin: 0 auto 22px; padding: 4px;
+  border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03);
+}
+.plat button {
+  display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 16px; cursor: pointer;
+  border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 0.92rem; font-weight: 600;
+  transition: background-color .25s, color .25s;
+}
+.plat button:hover { color: var(--text); }
+.plat button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+.plat small { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; color: var(--faint); }
+.plat [aria-pressed="true"] small { color: var(--muted); }
+
 .car-ui { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
 .car-btn {
   width: 40px; height: 40px; flex: none; display: grid; place-items: center; cursor: pointer;
@@ -650,6 +680,9 @@ html[lang="zh-CN"] .repo-d, html[lang="zh-CN"] .repo-notes p:not(.stack) { line-
   .repo-cell, .rc-shared, .rc-back, .rc-out, .repo-panel { grid-column: 1 / -1; order: 0; }
   .repo-panel-in { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
   .rp-and .repo-sub { order: 0; }
+}
+@media (max-width: 380px) {
+  .plat small { display: none; }
 }
 @media (max-width: 640px) {
   body { font-size: 1rem; }

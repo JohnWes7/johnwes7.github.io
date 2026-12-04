@@ -171,11 +171,15 @@
   });
 
   /* ── Phone carousel (steaL) ───────────────────────────── */
+  // One ring holds both platforms (data-plat on each phone). The dots show only the current
+  // platform's screens, and the iOS / Android switch jumps to that platform's first screen.
   $$('[data-phones]').forEach(function (box) {
     var phones = $$('.phone', box);
     var caps = $$('.cap', box);
     var stage = $('.phone-stage', box);
     var dotsWrap = $('.car-dots', box);
+    var platBtns = $$('[data-plat-go]', box);
+    var plats = phones.map(function (p) { return p.getAttribute('data-plat') || 'ios'; });
     var n = phones.length, a = 0;
 
     var dots = phones.map(function (p, i) {
@@ -205,10 +209,20 @@
         p.setAttribute('aria-hidden', pos === 'center' ? 'false' : 'true');
       });
       caps.forEach(function (c, i) { c.classList.toggle('is-active', i === a); });
+      var plat = plats[a];
+      dots.forEach(function (d, i) { d.hidden = plats[i] !== plat; });
+      platBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-plat-go') === plat ? 'true' : 'false'); });
       markDots(dots, a, 'aria-selected');
     }
     function go(i) { a = (i + n) % n; layout(); auto.restart(); }
     function user(i) { auto.stop(); go(i); }
+
+    platBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-plat-go');
+        if (plats[a] !== p) user(plats.indexOf(p));
+      });
+    });
 
     // Swipe left/right on touch screens; a swipe shouldn't also count as a tap.
     var sx = null, sy = null, swiped = false;

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
 <!-- Bump ?v= whenever styles.css or main.js change, so browsers don't pair new HTML with a cached old file. -->
-<link rel="stylesheet" href="styles.css?v=20261204-2">
+<link rel="stylesheet" href="styles.css?v=20261204-3">
 <script>
   // Apply the saved language before first paint so the page doesn't flicker.
   (function () {
@@ -133,21 +133,34 @@
             <span><span data-l="en">Solo, Aug 2026 – now</span><span data-l="zh">独立开发，2026.08 – 至今</span></span>
           </p>
           <p class="pitch"><span data-l="en">Finds Steam sales, compares prices across stores, and tells you whether to buy now or wait.</span><span data-l="zh">帮你找 Steam 折扣、跨商店比价，判断现在买还是再等。</span></p>
-          <p class="desc"><span data-l="en">It started as a SwiftUI app for Monash's iOS App Development unit, which I finished with <b>100/100</b>. Now it's growing into a monorepo: a native Android app, a shared Kotlin Multiplatform module and a serverless backend on AWS.</span><span data-l="zh">最初是我在蒙纳士 iOS 应用开发课上做的 SwiftUI 应用，这门课我拿了 <b>100 分</b>，满分。现在正扩展成一个 monorepo：原生安卓应用、Kotlin Multiplatform 共享模块，以及部署在 AWS 上的 Serverless 后端。</span></p>
+          <p class="desc"><span data-l="en">It started as a SwiftUI app for Monash's iOS App Development unit, which I finished with <b>100/100</b>. Now there's a native Android version too, in Jetpack Compose and Material 3. Its logic sits in a Kotlin Multiplatform module that the iOS app will move onto, and both apps get the sale calendar from my serverless backend on AWS.</span><span data-l="zh">最初是我在蒙纳士 iOS 应用开发课上做的 SwiftUI 应用，这门课我拿了 <b>100 分</b>，满分。现在也有了原生安卓版，用 Jetpack Compose 和 Material 3 编写。它的逻辑放在 Kotlin Multiplatform 模块里，iOS 之后也会迁过去；两个版本的促销日历都来自我部署在 AWS 上的 Serverless 后端。</span></p>
           <div class="actions">
             <a class="btn" href="https://github.com/JohnWes7/steaL" target="_blank" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="zh">GitHub 源码</span></a>
           </div>
         </div>
 
         <div class="feature-media">
-          <div class="phones" data-phones aria-roledescription="carousel" aria-label="steaL screenshots">
+          <!-- One ring of phones: the Android screens, then the iOS ones (data-plat). Android shows first. The switch jumps
+               to a platform's first screen; autoplay runs on from Android into iOS. Android frames are drawn as a Pixel 10. -->
+          <div class="phones" data-phones aria-roledescription="carousel" aria-label="steaL screenshots, Android and iOS">
+            <div class="plat" role="group" aria-label="Platform">
+              <button type="button" data-plat-go="android" aria-pressed="true">Android<small>Jetpack Compose</small></button>
+              <button type="button" data-plat-go="ios" aria-pressed="false">iOS<small>SwiftUI</small></button>
+            </div>
             <div class="phone-stage">
-              <figure class="phone" data-pos="center"><div class="screen"><img src="assets/work/steal-games.webp" width="660" height="1435" alt="steaL home screen: hot deals with discounts and prices" decoding="async"></div></figure>
-              <figure class="phone" data-pos="right"><div class="screen"><img src="assets/work/steal-detail.webp" width="660" height="1435" alt="steaL game detail: release date, description and the best current offer" loading="lazy" decoding="async"></div></figure>
-              <figure class="phone" data-pos="back"><div class="screen"><img src="assets/work/steal-ai-advice.webp" width="660" height="1435" alt="steaL AI advice sheet recommending to wait, with a score and reasons" loading="lazy" decoding="async"></div></figure>
-              <figure class="phone" data-pos="back"><div class="screen"><img src="assets/work/steal-sales.webp" width="660" height="1435" alt="steaL sales calendar listing current and upcoming store-wide sales" loading="lazy" decoding="async"></div></figure>
-              <figure class="phone" data-pos="back"><div class="screen"><img src="assets/work/steal-wishlist.webp" width="660" height="1435" alt="steaL wishlist with filters and price drops" loading="lazy" decoding="async"></div></figure>
-              <figure class="phone" data-pos="left"><div class="screen"><img src="assets/work/steal-profile.webp" width="660" height="1435" alt="steaL profile with region, currency, theme, language and notification settings" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="android" data-pos="center"><div class="screen"><img src="assets/work/steal-android-games.webp" width="660" height="1481" alt="steaL on Android: hot deals with discounts and prices" decoding="async"></div></figure>
+              <figure class="phone" data-plat="android" data-pos="right"><div class="screen"><img src="assets/work/steal-android-detail.webp" width="660" height="1481" alt="steaL on Android: game detail with screenshots, genres, release date and description" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="android" data-pos="back"><div class="screen"><img src="assets/work/steal-android-offers.webp" width="660" height="1481" alt="steaL on Android: current offers from every store, the cheapest marked Best" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="android" data-pos="back"><div class="screen"><img src="assets/work/steal-android-wishlist.webp" width="660" height="1481" alt="steaL on Android: wishlist with All, On sale, Lowest and Upcoming filters" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="android" data-pos="back"><div class="screen"><img src="assets/work/steal-android-sales.webp" width="660" height="1481" alt="steaL on Android: sale calendar grouped by month" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="android" data-pos="back"><div class="screen"><img src="assets/work/steal-android-search.webp" width="660" height="1481" alt="steaL on Android: Steam store search results for portal" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="android" data-pos="back"><div class="screen"><img src="assets/work/steal-android-theme.webp" width="660" height="1481" alt="steaL on Android: theme settings with three colour palettes and frosted-glass sliders" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="ios" data-pos="back"><div class="screen"><img src="assets/work/steal-games.webp" width="660" height="1435" alt="steaL on iOS: hot deals with discounts and prices" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="ios" data-pos="back"><div class="screen"><img src="assets/work/steal-detail.webp" width="660" height="1435" alt="steaL on iOS: game detail with release date, description and the best current offer" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="ios" data-pos="back"><div class="screen"><img src="assets/work/steal-ai-advice.webp" width="660" height="1435" alt="steaL on iOS: AI advice sheet recommending to wait, with a score and reasons" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="ios" data-pos="back"><div class="screen"><img src="assets/work/steal-sales.webp" width="660" height="1435" alt="steaL on iOS: sales calendar listing current and upcoming store-wide sales" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="ios" data-pos="back"><div class="screen"><img src="assets/work/steal-wishlist.webp" width="660" height="1435" alt="steaL on iOS: wishlist with filters and price drops" loading="lazy" decoding="async"></div></figure>
+              <figure class="phone" data-plat="ios" data-pos="left"><div class="screen"><img src="assets/work/steal-profile.webp" width="660" height="1435" alt="steaL on iOS: profile with region, currency, theme, language and notification settings" loading="lazy" decoding="async"></div></figure>
             </div>
             <div class="car-ui">
               <button class="car-btn prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -156,6 +169,13 @@
             </div>
             <div class="car-caps" aria-live="polite">
                 <p class="cap is-active"><span data-l="en">Hot deals across stores</span><span data-l="zh">跨商店热门折扣</span></p>
+                <p class="cap"><span data-l="en">Screenshots, genres and release date for each game</span><span data-l="zh">每款游戏的截图、类型和发售日期</span></p>
+                <p class="cap"><span data-l="en">Every store's price, cheapest first</span><span data-l="zh">各商店的价格，最便宜的排第一</span></p>
+                <p class="cap"><span data-l="en">Wishlist with sale filters, kept on the phone</span><span data-l="zh">可按打折筛选的愿望单，存在手机本地</span></p>
+                <p class="cap"><span data-l="en">Sale calendar, fed by my AWS API</span><span data-l="zh">促销日历，数据来自我的 AWS 后端</span></p>
+                <p class="cap"><span data-l="en">Search the whole Steam store</span><span data-l="zh">搜索整个 Steam 商店</span></p>
+                <p class="cap"><span data-l="en">Material 3 palettes and frosted-glass bars</span><span data-l="zh">Material 3 配色和毛玻璃导航栏</span></p>
+                <p class="cap"><span data-l="en">Hot deals across stores</span><span data-l="zh">跨商店热门折扣</span></p>
                 <p class="cap"><span data-l="en">Prices, history and offers for each game</span><span data-l="zh">每款游戏的价格、史低和各商店报价</span></p>
                 <p class="cap"><span data-l="en">AI says buy, wait or skip, and why</span><span data-l="zh">AI 给出买、等还是跳过，并说明理由</span></p>
                 <p class="cap"><span data-l="en">Sale calendar, fed by my AWS API</span><span data-l="zh">促销日历，数据来自我的 AWS 后端</span></p>
@@ -168,7 +188,9 @@
 
       <!-- Repo map: the monorepo's real folders, laid out as the architecture (apps / shared / data). Hatched = in progress.
            Each folder button opens the panel right after it (main.js [data-repo]); CSS order drops it under its row.
-           States are checked against the repo: iOS doesn't link shared/ yet, and the Android screens are placeholders. -->
+           States checked against GitHub on 2026-12-04: Android has its real screens (no AI advice, accounts or alerts yet),
+           and iOS doesn't link shared/ yet. -->
+
       <div class="repo" data-repo role="group" aria-label="steaL architecture, by folder">
         <p class="repo-root"><span>steaL/</span><a href="https://github.com/JohnWes7/steaL" target="_blank" rel="noopener"><span data-l="en">JohnWes7/steaL on GitHub</span><span data-l="zh">GitHub 上的 JohnWes7/steaL</span></a></p>
 
@@ -194,41 +216,46 @@
             </div>
           </div>
 
-          <div class="repo-cell is-dir rc-and wip">
-            <button class="repo-dir" type="button" id="rd-and" aria-expanded="false" aria-controls="rp-and"><span class="repo-name">androidApp/</span><span class="repo-st wip"><span data-l="en">in progress</span><span data-l="zh">开发中</span></span></button>
-            <p class="repo-d"><span data-l="en">The same app in Jetpack Compose and Material 3. The screens are still placeholders</span><span data-l="zh">同一个应用的 Jetpack Compose + Material 3 版本，页面目前还是占位</span></p>
+          <div class="repo-cell is-dir rc-and">
+            <button class="repo-dir" type="button" id="rd-and" aria-expanded="false" aria-controls="rp-and"><span class="repo-name">androidApp/</span><span class="repo-st built"><span data-l="en">built</span><span data-l="zh">已完成</span></span></button>
+            <p class="repo-d"><span data-l="en">The same app, native to Android: Jetpack Compose and Material 3</span><span data-l="zh">同一个应用的原生安卓版：Jetpack Compose + Material 3</span></p>
           </div>
           <div class="repo-panel rp-and" id="rp-and" role="region" aria-labelledby="rd-and" hidden>
             <div class="repo-panel-in">
               <ul class="repo-sub">
+                <li><code>…/views/</code><span data-l="en">The screens: games, hot deals, game detail, search, wishlist, sales and settings</span><span data-l="zh">各个页面：首页、热门折扣、游戏详情、搜索、愿望单、促销日历和设置</span></li>
+                <li><code>…/views/components/</code><span data-l="en">Components, grouped by the screen that uses them</span><span data-l="zh">组件，按使用它的页面分组</span></li>
                 <li><code>…/navigation/</code><span data-l="en">Five tabs on Navigation 3, each with its own back stack</span><span data-l="zh">Navigation 3 管理 5 个 tab，每个 tab 有自己的返回栈</span></li>
-                <li><code>…/views/</code><span data-l="en">The five tab screens, placeholders for now</span><span data-l="zh">5 个 tab 页面，目前是占位</span></li>
-                <li><code>…/views/theme/</code><span data-l="en">Material 3 colours and type</span><span data-l="zh">Material 3 配色和字体</span></li>
+                <li><code>…/views/theme/</code><span data-l="en">Material 3 Expressive, with three palettes and dynamic colour</span><span data-l="zh">Material 3 Expressive，三套配色，支持动态取色</span></li>
+                <li><code>…/platform/</code><span data-l="en">Android-only parts: app language and trailer playback</span><span data-l="zh">安卓专属的部分：App 语言和预告片播放</span></li>
               </ul>
               <div class="repo-notes">
-                <p><span data-l="en">The same app, written again in Jetpack Compose and Material 3. The UI stays native on each platform. Only the logic underneath will be shared.</span><span data-l="zh">同一个应用，用 Jetpack Compose 和 Material 3 重新写。界面在每个平台上都保持原生，只有底层逻辑会共用。</span></p>
-                <p><span data-l="en">Tabs, navigation and theme are in place. The screens come next.</span><span data-l="zh">Tab、导航和主题已经搭好，接下来做各个页面。</span></p>
-                <p class="stack">Kotlin / Jetpack Compose / Material 3 / Navigation 3 / Gradle</p>
+                <p><span data-l="en">The same app, written again in Jetpack Compose and Material 3. The UI is native on each platform. The logic underneath comes from shared/, so the screens only draw state.</span><span data-l="zh">同一个应用，用 Jetpack Compose 和 Material 3 重新写。界面在每个平台上都是原生的，底层逻辑来自 shared/，页面只负责把状态画出来。</span></p>
+                <p><span data-l="en">Hot deals and giveaways, game details with trailers and price history, Steam search, a wishlist kept on the phone, the sale calendar, 7 regions, English and Chinese.</span><span data-l="zh">热门折扣和免费游戏、带预告片和价格历史的游戏详情、Steam 搜索、存在手机本地的愿望单、促销日历、7 个地区、中英文。</span></p>
+                <p class="aside"><span data-l="en">The AI advice, accounts and price alerts from iOS aren't here yet.</span><span data-l="zh">iOS 上的 AI 建议、账号和降价提醒，安卓还没有。</span></p>
+                <p class="stack">Kotlin / Jetpack Compose / Material 3 / Navigation 3 / Coil / Media3 / Haze</p>
               </div>
             </div>
           </div>
 
           <div class="repo-cell is-dir rc-shared wip">
             <button class="repo-dir" type="button" id="rd-shared" aria-expanded="false" aria-controls="rp-shared"><span class="repo-name">shared/</span><span class="repo-st wip"><span data-l="en">in progress</span><span data-l="zh">开发中</span></span></button>
-            <p class="repo-d"><span data-l="en">Kotlin Multiplatform with Ktor and Kermit. Android already uses it. iOS will once the services move in, starting with IsThereAnyDeal.</span><span data-l="zh">Kotlin Multiplatform + Ktor + Kermit。Android 已经在用，iOS 等服务移进来后接入，第一个是 IsThereAnyDeal。</span></p>
+            <p class="repo-d"><span data-l="en">Kotlin Multiplatform: the services, view models, database and settings. The Android app runs on it. The iOS app doesn't link it yet.</span><span data-l="zh">Kotlin Multiplatform：服务、视图模型、数据库和设置。安卓应用完全跑在它上面，iOS 应用还没接入。</span></p>
           </div>
           <div class="repo-panel rp-shared" id="rp-shared" role="region" aria-labelledby="rd-shared" hidden>
             <div class="repo-panel-in">
               <ul class="repo-sub">
-                <li><code>commonMain/…/services/</code><span data-l="en">The Ktor client setup, with JSON rules matched to iOS</span><span data-l="zh">Ktor 客户端配置，JSON 解码规则和 iOS 一致</span></li>
-                <li><code>commonMain/…/models/itad/</code><span data-l="en">IsThereAnyDeal deal models, the first to move in</span><span data-l="zh">IsThereAnyDeal 折扣数据模型，第一批移进来的</span></li>
-                <li><code>commonMain/…/config/</code><span data-l="en">Kermit loggers, one per category</span><span data-l="zh">Kermit 日志，按类别分开</span></li>
+                <li><code>commonMain/…/services/</code><span data-l="en">One client per API (IsThereAnyDeal, Steam, sale events), plus the wishlist and settings stores</span><span data-l="zh">每个接口一个客户端（IsThereAnyDeal、Steam、促销日历），以及愿望单和设置的存储</span></li>
+                <li><code>commonMain/…/services/database/</code><span data-l="en">Room: the wishlist, kept on the device</span><span data-l="zh">Room：愿望单，存在设备上</span></li>
+                <li><code>commonMain/…/viewmodels/</code><span data-l="en">One view model per screen, exposing StateFlow</span><span data-l="zh">每个页面一个视图模型，对外提供 StateFlow</span></li>
+                <li><code>commonMain/…/di/</code><span data-l="en">AppContainer: every service and view model, wired by hand</span><span data-l="zh">AppContainer：手写的依赖注入，创建所有服务和视图模型</span></li>
+                <li><code>commonTest/</code><span data-l="en">Unit tests for every view model and API client, with Ktor's MockEngine standing in for the APIs</span><span data-l="zh">每个视图模型和接口客户端都有单元测试，用 Ktor 的 MockEngine 模拟接口</span></li>
                 <li><code>androidMain/ iosMain/</code><span data-l="en">The few platform-specific parts</span><span data-l="zh">少量平台相关代码</span></li>
               </ul>
               <div class="repo-notes">
                 <p><span data-l="en">One Kotlin module that builds for Android and as an iOS framework.</span><span data-l="zh">一个 Kotlin 模块，既编译给 Android，也打包成 iOS framework。</span></p>
-                <p><span data-l="en">Android already depends on it. The iOS app doesn't link it yet. It will once its services have moved in here, starting with IsThereAnyDeal.</span><span data-l="zh">Android 已经依赖它。iOS 应用还没接入，等它的服务移进来就会接上，第一个是 IsThereAnyDeal。</span></p>
-                <p class="stack">Kotlin Multiplatform / Ktor / Kermit / kotlinx.serialization</p>
+                <p><span data-l="en">The Android app runs entirely on it. The iOS app doesn't link it yet and still uses its own Swift services.</span><span data-l="zh">安卓应用完全跑在它上面。iOS 应用还没接入，目前还在用自己的 Swift 服务。</span></p>
+                <p class="stack">Kotlin Multiplatform / Ktor / kotlinx.serialization / Room / DataStore / Kermit</p>
               </div>
             </div>
           </div>
@@ -258,7 +285,7 @@
 
           <div class="repo-cell rc-out">
             <p class="repo-out-t"><span data-l="en">Outside the repo</span><span data-l="zh">仓库之外</span></p>
-            <p class="repo-d"><span data-l="en">IsThereAnyDeal and the Steam Store API for prices, Firebase for accounts and the wishlist, any OpenAI-compatible LLM for advice</span><span data-l="zh">IsThereAnyDeal 和 Steam Store API 提供价格，Firebase 负责账号和愿望单，任意 OpenAI 兼容的 LLM 给出购买建议</span></p>
+            <p class="repo-d"><span data-l="en">IsThereAnyDeal and the Steam Store API for prices. On iOS, Firebase for accounts and the wishlist, and any OpenAI-compatible LLM for advice</span><span data-l="zh">IsThereAnyDeal 和 Steam Store API 提供价格。iOS 上另有 Firebase 负责账号和愿望单，任意 OpenAI 兼容的 LLM 给出购买建议</span></p>
           </div>
         </div>
 
@@ -602,6 +629,6 @@
   <p class="lb-cap"></p>
 </dialog>
 
-<script src="main.js?v=20261204-2"></script>
+<script src="main.js?v=20261204-3"></script>
 </body>
 </html>
