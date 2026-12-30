@@ -227,12 +227,12 @@
                 <li><code>…/views/components/</code><span data-l="en">Components, grouped by the screen that uses them</span><span data-l="zh">组件，按使用它的页面分组</span></li>
                 <li><code>…/navigation/</code><span data-l="en">Five tabs on Navigation 3, each with its own back stack</span><span data-l="zh">Navigation 3 管理 5 个 tab，每个 tab 有自己的返回栈</span></li>
                 <li><code>…/views/theme/</code><span data-l="en">Material 3 Expressive, with three palettes and dynamic colour</span><span data-l="zh">Material 3 Expressive，三套配色，支持动态取色</span></li>
-                <li><code>…/platform/</code><span data-l="en">Android-only parts: app language and trailer playback</span><span data-l="zh">安卓专属的部分：App 语言和预告片播放</span></li>
+                <li><code>…/platform/</code><span data-l="en">Android-only parts: app language, trailer playback, and the background check and notifications for wishlist alerts</span><span data-l="zh">安卓专属的部分：App 语言、预告片播放，以及愿望单提醒的后台检查和通知</span></li>
               </ul>
               <div class="repo-notes">
                 <p><span data-l="en">The same app, written again in Jetpack Compose and Material 3. The UI is native on each platform. The logic underneath comes from shared/, so the screens only draw state.</span><span data-l="zh">同一个应用，用 Jetpack Compose 和 Material 3 重新写。界面在每个平台上都是原生的，底层逻辑来自 shared/，页面只负责把状态画出来。</span></p>
-                <p><span data-l="en">Hot deals and giveaways, game details with trailers and price history, Steam search, a wishlist kept on the phone, the sale calendar, 7 regions, English and Chinese.</span><span data-l="zh">热门折扣和免费游戏、带预告片和价格历史的游戏详情、Steam 搜索、存在手机本地的愿望单、促销日历、7 个地区、中英文。</span></p>
-                <p class="aside"><span data-l="en">The AI advice, accounts and price alerts from iOS aren't here yet.</span><span data-l="zh">iOS 上的 AI 建议、账号和降价提醒，安卓还没有。</span></p>
+                <p><span data-l="en">Hot deals and giveaways, game details with trailers and price history, Steam search, a wishlist kept on the phone with price-drop and release alerts, the sale calendar, 17 regions and 6 languages.</span><span data-l="zh">热门折扣和免费游戏、带预告片和价格历史的游戏详情、Steam 搜索、存在手机本地的愿望单（有降价和发售提醒）、促销日历、17 个地区、6 种界面语言。</span></p>
+                <p class="aside"><span data-l="en">The AI advice and accounts from iOS aren't here yet.</span><span data-l="zh">iOS 上的 AI 建议和账号，安卓还没有。</span></p>
                 <p class="stack">Kotlin / Jetpack Compose / Material 3 / Navigation 3 / Coil / Media3 / Haze</p>
               </div>
             </div>
@@ -270,14 +270,14 @@
             <div class="repo-panel-in">
               <ul class="repo-sub">
                 <li><code>src/sale_events/</code><span data-l="en">The refresh logic, with no cloud SDK</span><span data-l="zh">刷新逻辑，不依赖任何云 SDK</span></li>
-                <li><code>functions/</code><span data-l="en">Two Lambdas: the weekly refresh, and GET /v1/sale-events</span><span data-l="zh">两个 Lambda：每周刷新，以及 GET /v1/sale-events</span></li>
+                <li><code>functions/</code><span data-l="en">Three Lambdas: the weekly refresh, GET /v1/sale-events, and GET /v1/app/version for update checks</span><span data-l="zh">三个 Lambda：每周刷新、GET /v1/sale-events，以及检查更新用的 GET /v1/app/version</span></li>
                 <li><code>infra/</code><span data-l="en">Terraform for API Gateway, Lambda, S3 and the scheduler</span><span data-l="zh">Terraform 管理 API Gateway、Lambda、S3 和定时器</span></li>
                 <li><code>tests/</code><span data-l="en">pytest on saved copies of real pages. No network, no AI, no real AWS</span><span data-l="zh">pytest 跑在存下来的真实页面上，不联网、不调 AI、不碰真实 AWS</span></li>
               </ul>
               <div class="repo-notes">
                 <p><span data-l="en">Every Monday it collects the store-wide sales for Steam, Epic, itch.io and GOG. DeepSeek only copies the names and dates out of each page. Code adds the times, converts to UTC and makes the IDs. Each name has to appear word for word on the page, so the AI can't make up a sale. If any check fails, the batch is thrown away and the last good data stays.</span><span data-l="zh">每周一抓取 Steam、Epic、itch.io 和 GOG 的全站促销。DeepSeek 只负责从页面里抄出活动名和日期，时刻、UTC 换算和 id 都由代码处理。活动名必须在页面原文里逐字出现，AI 没法凭空编出一场促销。任何一项校验不通过，这次结果整份作废，保留上一份数据。</span></p>
                 <p><span data-l="en">GOG has no schedule to read, so an agent searches the web and opens pages itself. Every sale it reports needs a source page and a quote, and code checks the quote is really on that page.</span><span data-l="zh">GOG 没有可读的促销日程，所以交给一个 agent 自己搜索、打开网页。它报上来的每场促销都要附来源网页和原文引文，代码会核对引文确实出现在那一页。</span></p>
-                <p class="aside"><span data-l="en">Three files are AWS-specific. Moving clouds means swapping those and the Terraform.</span><span data-l="zh">只有 3 个文件依赖 AWS，换云只需要替换它们和 Terraform。</span></p>
+                <p class="aside"><span data-l="en">Four files are AWS-specific. Moving clouds means swapping those and the Terraform.</span><span data-l="zh">只有 4 个文件依赖 AWS，换云只需要替换它们和 Terraform。</span></p>
                 <p class="stack">Python / OpenAPI 3.1 / Lambda / S3 / EventBridge Scheduler / Terraform / pytest + moto</p>
               </div>
             </div>
@@ -300,7 +300,7 @@
         <div class="feature-copy">
           <div class="title-row"><h3>Agencia Change Engine</h3></div>
           <p class="meta">
-            <span class="status on"><span data-l="en">Deploying</span><span data-l="zh">部署中</span></span>
+            <span class="status on"><span data-l="en">In use by the client</span><span data-l="zh">客户使用中</span></span>
             <span><span data-l="en">Industry project at Monash, 2026 S2</span><span data-l="zh">蒙纳士行业项目，2026 下半年</span></span>
           </p>
           <p class="pitch"><span data-l="en">A change-management platform for an industry client. I built the hardest part: live collaborative editing.</span><span data-l="zh">为行业客户开发的变更管理平台。我负责团队里最难的部分：实时协同编辑。</span></p>
